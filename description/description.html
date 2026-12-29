@@ -1,0 +1,127 @@
+<!--
+  PoolPal — Envato description (basic, unstyled paste-in HTML)
+  Source: /srv/poolpal/envato-description.html
+  Notes for the author (not rendered):
+  - Paste the markup below the comment into the Envato item description editor.
+  - No CSS, classes, or inline styles are used, per the "basic description" brief.
+  - Presentation section screenshots are embedded through jsDelivr from the
+    public abbbleco/poolpal.script repository (description/presentation/);
+    the same JPEGs live in description/presentation/ in this repository.
+  - Version stated below is 1.0.0, matching APP_VERSION in laravel/.env.example,
+    all three Flutter pubspec.yaml files, and the root CHANGELOG.md.
+
+  Proposed item title (separate field): PoolPal Laravel Script and Flutter App for Ride-hailing and Carpooling
+  Proposed tags (separate field, lowercase): laravel script, php script, flutter app, ride hailing, carpooling, taxi booking, parcel delivery, courier delivery, wallet, booking
+  Demo/live-preview fields: add a reviewer-accessible demo URL and credentials
+  in the Envato listing fields before submitting. Do not reuse any real
+  credentials from a production install.
+-->
+<h2>PoolPal Laravel Script and Flutter App for Ride-hailing and Carpooling</h2>
+
+<p>PoolPal is a Laravel application for operating ride-hailing, carpooling, and parcel delivery services. One backend serves a web application, an admin panel, a merchant panel, and three Flutter apps for customers, drivers, and merchants. The application is version 1.0.0 and runs on Laravel 13 with PHP 8.3 or later.</p>
+
+<hr />
+
+<img src="https://cdn.jsdelivr.net/gh/abbbleco/poolpal.script@main/description/presentation/01-cover.jpg" alt="PoolPal design presentation cover — iPhone 16 Pro mockup with Seat, Climate and On Trip cards">
+<img src="https://cdn.jsdelivr.net/gh/abbbleco/poolpal.script@main/description/presentation/02-project-overview.jpg" alt="PoolPal project overview — vision, CEO quote, project facts and booking screen held in hand">
+<img src="https://cdn.jsdelivr.net/gh/abbbleco/poolpal.script@main/description/presentation/03-visual-design.jpg" alt="PoolPal visual design — nine connected flows and 23 iPhone 16 Pro screens">
+<img src="https://cdn.jsdelivr.net/gh/abbbleco/poolpal.script@main/description/presentation/04-onboarding-account.jpg" alt="Onboarding and account — welcome, sign in and create account">
+<img src="https://cdn.jsdelivr.net/gh/abbbleco/poolpal.script@main/description/presentation/05-ride-now-offer-fare.jpg" alt="Ride now and offer a fare — booking home, PalBid fare offer and driver offers">
+<img src="https://cdn.jsdelivr.net/gh/abbbleco/poolpal.script@main/description/presentation/06-schedule-preferences.jpg" alt="Schedule and personalise — schedule a ride and trip preferences">
+<img src="https://cdn.jsdelivr.net/gh/abbbleco/poolpal.script@main/description/presentation/07-carpool-daily.jpg" alt="Carpool and daily commute — pool seat search, ride details and daily commute match">
+<img src="https://cdn.jsdelivr.net/gh/abbbleco/poolpal.script@main/description/presentation/08-intercity-coach.jpg" alt="Intercity and coach — compare coach, private car and carpool seats, plus e-ticket">
+<img src="https://cdn.jsdelivr.net/gh/abbbleco/poolpal.script@main/description/presentation/09-parcel-delivery.jpg" alt="Parcel delivery — send a parcel form and courier offers">
+<img src="https://cdn.jsdelivr.net/gh/abbbleco/poolpal.script@main/description/presentation/10-live-trip-cabin.jpg" alt="Live trip and cabin — road-accurate tracking, cabin controls and driver requests">
+<img src="https://cdn.jsdelivr.net/gh/abbbleco/poolpal.script@main/description/presentation/11-trust-trips-wallet.jpg" alt="Trust, trips and wallet — Safety Centre, My trips and wallet">
+<img src="https://cdn.jsdelivr.net/gh/abbbleco/poolpal.script@main/description/presentation/12-drivers-merchants.jpg" alt="Drivers and merchants — driver offers inbox and merchant fleet overview">
+<img src="https://cdn.jsdelivr.net/gh/abbbleco/poolpal.script@main/description/presentation/13-thank-you.jpg" alt="Thank you for watching — PoolPal closing board">
+
+<h3>What is included</h3>
+<ul>
+  <li>Laravel backend with a versioned API at <span>/api/v1</span>, an Inertia and Vue web application, a Filament admin panel at <span>/admin</span>, and a merchant panel at <span>/merchant</span></li>
+  <li>Full Flutter source code for three apps: customer, driver, and merchant (Android and iOS project files included)</li>
+  <li>Web installation wizard at <span>/install</span> with database migrations (54 migration files) and baseline seeders for roles, fare tables, cities, and help articles</li>
+  <li>Prebuilt frontend assets in <span>public/build</span>, with the Vue and CSS source code included for rebuilds</li>
+  <li>Documentation in <span>documentation/index.html</span>, including installation, provider setup, admin and merchant guides, customization, troubleshooting, and an FAQ</li>
+  <li>Changelog (<span>CHANGELOG.md</span>), upgrade guide (<span>UPGRADING.md</span>), and automated tests for the backend and the Flutter apps</li>
+</ul>
+
+<h3>Ride and delivery modes</h3>
+<ul>
+  <li>Upfront-fare rides with vehicle classes, including Standard, Premium, XL, Electric, WAV, and pet-friendly classes</li>
+  <li>Offer-your-fare booking, where riders propose a fare and drivers can counter, and the agreed fare does not change during the trip</li>
+  <li>Scheduled carpooling, where drivers publish seats on trips they already plan to make, with cost-share pricing, stopovers, per-segment pricing, Instant Book, and request-to-book</li>
+  <li>Intercity rides, daily commute matching, shared rides, group rides with fare splitting, hourly hire, and scheduled rides</li>
+  <li>Parcel and courier delivery with offers, proof-of-delivery photos, and live tracking</li>
+  <li>Partner bus routes, schedules, and e-tickets</li>
+</ul>
+
+<h3>Payments, wallet, and payouts</h3>
+<ul>
+  <li>Wallet with a transaction ledger for storing balances and recording every money movement</li>
+  <li>Wallet top-ups and card payments through a configurable choice of Paystack, Stripe, PayPal, Razorpay, Flutterwave, or Mercado Pago</li>
+  <li>Server-side payment verification and signed webhooks, so wallet credits are applied by the server after gateway confirmation</li>
+  <li>Driver earnings, tips, refunds, instant, flexible, and weekly payouts, promotions, referrals, and optional subscriptions</li>
+  <li>Cash settlement reconciliation for trips paid directly to drivers</li>
+</ul>
+
+<h3>Safety and trust</h3>
+<ul>
+  <li>Trip sharing with trusted contacts, SOS with trip context, and a PIN to confirm the correct ride</li>
+  <li>Real-time trip tracking, in-app chat, and masked voice calls</li>
+  <li>Two-way ratings, identity and vehicle verification queues with manual review, and optional third-party identity checks</li>
+  <li>Women-only and women-preference matching options, teen accounts with guardian safeguards, and discreet reporting tools</li>
+</ul>
+
+<h3>Administration without code changes</h3>
+<ul>
+  <li>Provider settings for maps, payments, SMS, push notifications, voice, identity checks, realtime, search, translation, and AI, stored encrypted in the database and configured from the admin panel</li>
+  <li>Feature flags to enable or disable ride modes and extra features from the server, with the apps updating automatically</li>
+  <li>Admin pages for fares and operations, branding (logo, dark logo, favicon, app name, tagline, and support contacts), staff roles and permissions, and system health</li>
+  <li>Merchant panel for fleets, businesses, health transport providers, and employers, including bookings, dispatch, rosters, and spend reporting</li>
+</ul>
+
+<h3>Mobile apps, languages, and accessibility</h3>
+<ul>
+  <li>Customer app for booking, wallet, saved places, delivery sending, and trip tracking</li>
+  <li>Driver app for receiving offers, navigating trips, earnings, availability, and parcel pickup and delivery</li>
+  <li>Merchant app for organizations to book and manage transport for clients, patients, or staff</li>
+  <li>English, Afrikaans, and Arabic are included, including right-to-left layouts for Arabic</li>
+  <li>Large-text, reduced-motion, and screen-reader support included in the apps</li>
+</ul>
+
+<h3>Optional AI features</h3>
+<p>Optional AI features are available through OpenRouter, including support reply drafts, fare advice, trip summaries, natural-language ride search, demand forecasts, safety triage, and review summaries. AI features are optional and include fallbacks that do not depend on an AI service when no key is configured.</p>
+
+<h3>Requirements</h3>
+<ul>
+  <li>PHP 8.3 or later (PHP 8.4 recommended) with the extensions listed in the documentation</li>
+  <li>MySQL 8, MariaDB 10.6 or later, or PostgreSQL 14 or later (SQLite is for development and trials only)</li>
+  <li>Composer 2.x</li>
+  <li>Apache or Nginx serving the <span>public/</span> folder, with HTTPS strongly recommended</li>
+  <li>Node.js 24 or later only if you rebuild frontend assets; prebuilt assets are included</li>
+  <li>Redis is optional; database cache and queue drivers are also supported</li>
+  <li>Flutter SDK (stable) for building the mobile apps</li>
+</ul>
+
+<h3>Installation</h3>
+<ol>
+  <li>Upload the package and point your web server at the <span>public/</span> folder.</li>
+  <li>Run <span>composer install</span> if the <span>vendor/</span> folder is not included in your download.</li>
+  <li>Open <span>https://your-domain/install</span> and follow the four wizard steps: system requirements, database and environment, administrator account, and finish.</li>
+  <li>Sign in at <span>/admin</span> and configure your providers under Provider Settings.</li>
+  <li>Set up the Laravel scheduler cron entry and a queue worker as described in the documentation.</li>
+</ol>
+<p>A command-line installation alternative is documented for developers. After installation, verify your Envato purchase code under Admin, then System, then License. Verification enables package updates and the in-admin support desk; the application continues to work without verification.</p>
+
+<h3>Third-party services and costs</h3>
+<p>PoolPal can connect to external services, and using those services may require separate accounts with those providers and may incur extra costs charged by the providers. These costs are not included in the purchase price. Depending on which features you enable, you may need accounts for one or more of the following: maps and place search (Geoapify, Mapbox, or Google Maps, with an OpenStreetMap fallback), routing, a payment gateway, SMS or WhatsApp messaging for phone codes, SMTP email, Firebase Cloud Messaging or OneSignal for push notifications, identity verification, masked voice calls, realtime updates (Reverb, Pusher, or Ably), or OpenRouter for AI features. Several features provide fallbacks, such as five-second polling when realtime is not configured, manual identity review when no verification vendor is configured, and email-and-password registration when no SMS provider is configured. See the provider table in the documentation for what is required and where to obtain each key.</p>
+
+<h3>Demo accounts for local seeding</h3>
+<p>For local and staging walkthroughs only, a demo seeder creates the following accounts: rider@poolpal.test, host@poolpal.test, driver@poolpal.test, and courier@poolpal.test. Set the <span>POOLPAL_DEMO_PASSWORD</span> environment variable before seeding; the local default password is <span>password</span>. The demo seeder is disabled in production.</p>
+
+<h3>Documentation and support</h3>
+<p>Full documentation is included in <span>documentation/index.html</span> and covers server requirements, the installation wizard, provider and webhook setup, the admin and merchant panels, the web app, building the three Flutter apps, customization and branding, upgrades, troubleshooting, and an FAQ. Support covers installation help within the documented steps, configuration guidance, and bug fixes for included features. Support is included for 6 months with a Regular License and 12 months with an Extended License, and can be renewed as described in the documentation. Custom development, server administration, and third-party provider account issues are outside standard support.</p>
+
+<h3>Version</h3>
+<p>PoolPal version 1.0.0. Laravel 13, PHP 8.3 or later, Filament admin and merchant panels, Inertia and Vue web application, and Flutter apps for customer, driver, and merchant.</p>
