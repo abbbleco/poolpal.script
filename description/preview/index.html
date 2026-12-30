@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=590, initial-scale=1">
+<title>PoolPal — CodeCanyon Preview</title>
+<style>
+  @font-face {
+    font-family: "Inter";
+    src: url("assets/fonts/Inter-Variable.woff2") format("woff2-variations");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+  }
+
+  :root {
+    --yellow: #FCE554;
+    --yellow-deep: #F0D63E;
+    --ink: #0A0A0A;
+    --black: #050505;
+    --surface: #141414;
+    --surface-2: #1A1A1B;
+    --white: #FFFFFF;
+    --grey: #939393;
+    --line: rgba(255, 255, 255, 0.10);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    width: 590px;
+    height: 300px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: var(--black);
+  }
+
+  body {
+    position: relative;
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-feature-settings: "ss01" 1, "cv05" 1;
+    color: var(--white);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Dark editorial canvas with warm yellow light */
+  .canvas {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 280px 230px at 1% 6%, rgba(252, 229, 84, 0.26) 0%, rgba(252, 229, 84, 0) 70%),
+      radial-gradient(ellipse 400px 310px at 96% 92%, rgba(252, 229, 84, 0.14) 0%, rgba(252, 229, 84, 0) 74%),
+      linear-gradient(132deg, #131208 0%, #090908 34%, #050505 68%, #0e0d08 100%);
+  }
+
+  /* Fine map-like grid, faded toward the edges */
+  .canvas::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 36px 36px;
+    -webkit-mask-image: radial-gradient(ellipse 74% 86% at 62% 42%, #000 0%, transparent 78%);
+    mask-image: radial-gradient(ellipse 74% 86% at 62% 42%, #000 0%, transparent 78%);
+    pointer-events: none;
+  }
+
+  /* Oversized yellow orbit ring in the top-right */
+  .canvas::after {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    right: -260px;
+    top: -280px;
+    border-radius: 50%;
+    border: 1px solid rgba(252, 229, 84, 0.18);
+    box-shadow:
+      0 0 0 34px rgba(252, 229, 84, 0.045),
+      0 0 0 68px rgba(252, 229, 84, 0.025);
+    pointer-events: none;
+  }
+
+  .ghost {
+    position: absolute;
+    left: -8px;
+    top: -42px;
+    z-index: 0;
+    font-size: 112px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -7px;
+    color: rgba(255, 255, 255, 0.032);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Copy column                                                        */
+  /* ------------------------------------------------------------------ */
+  .copy {
+    position: absolute;
+    left: 22px;
+    top: 15px;
+    width: 190px;
+    z-index: 6;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 31px;
+  }
+
+  .brand img {
+    width: 29px;
+    height: 29px;
+    border-radius: 8px;
+    display: block;
+    box-shadow: 0 5px 12px rgba(252, 229, 84, 0.28);
+  }
+
+  .brand .wordmark {
+    font-weight: 800;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: -0.9px;
+    color: var(--white);
+    padding-top: 1px;
+  }
+
+  h1 {
+    margin: 10px 0 0;
+    font-size: 19.5px;
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -0.62px;
+    color: var(--white);
+    white-space: nowrap;
+  }
+
+  h1 span { color: var(--yellow); }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 7px;
+    font-size: 5.3px;
+    line-height: 1.45;
+    font-weight: 700;
+    letter-spacing: 0.28px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    white-space: nowrap;
+  }
+
+  .eyebrow i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--yellow);
+    box-shadow: 0 0 0 2px rgba(252, 229, 84, 0.18);
+    flex: 0 0 5px;
+  }
+
+  ul {
+    list-style: none;
+    margin: 9px 0 0;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4.8px;
+    font-size: 9.3px;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.08px;
+    color: #F4F4F2;
+    white-space: nowrap;
+  }
+
+  li:last-child { margin-bottom: 0; }
+
+  .check {
+    width: 11.5px;
+    height: 11.5px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--yellow);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+    flex: 0 0 11.5px;
+  }
+
+  .check svg {
+    width: 6px;
+    height: 6px;
+    display: block;
+  }
+
+  .stack {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 11px;
+  }
+
+  .chip {
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #141414;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    flex: 0 0 23px;
+  }
+
+  .chip svg { display: block; }
+  .chip.flutter svg { width: 12.5px; height: 12.5px; }
+  .chip.laravel svg { width: 11.5px; height: 11.5px; }
+  .chip.filament svg { width: 12.5px; height: 12.5px; }
+  .chip.vue svg { width: 12.5px; height: 12.5px; }
+  .chip.ios {
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: -0.15px;
+    color: #F4F4F2;
+  }
+  .chip.android svg { width: 13.5px; height: 13.5px; }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 10px;
+    font-size: 5.2px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: 0.36px;
+    text-transform: uppercase;
+    color: var(--grey);
+    white-space: nowrap;
+  }
+
+  .meta i {
+    width: 2.4px;
+    height: 2.4px;
+    border-radius: 50%;
+    background: var(--yellow);
+    flex: 0 0 2.4px;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Top-right tagline                                                  */
+  /* ------------------------------------------------------------------ */
+  .tagline {
+    position: absolute;
+    top: 15px;
+    right: 17px;
+    z-index: 7;
+    text-align: right;
+    font-size: 8.4px;
+    line-height: 1.38;
+    font-weight: 700;
+    letter-spacing: 0.24px;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .tagline span { display: block; }
+
+  .tagline em {
+    font-style: normal;
+    color: var(--yellow);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Sticker                                                            */
+  /* ------------------------------------------------------------------ */
+  .sticker {
+    position: absolute;
+    left: 304px;
+    top: -12px;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    z-index: 9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 35% 25%, #FFEE93 0%, #FCE554 56%, #E5C52B 100%);
+    border: 2px solid var(--black);
+    box-shadow:
+      0 12px 24px rgba(0, 0, 0, 0.55),
+      0 0 0 3px rgba(252, 229, 84, 0.16),
+      inset 0 0 0 3px rgba(255, 255, 255, 0.22);
+    transform: rotate(6deg);
+    color: var(--ink);
+  }
+
+  .sticker small {
+    font-size: 5.3px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: 0.62px;
+    text-transform: uppercase;
+    color: #3A330D;
+  }
+
+  .sticker strong {
+    font-size: 26px;
+    line-height: 0.94;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    color: var(--ink);
+    margin-top: 1px;
+  }
+
+  .sticker span {
+    font-size: 7.2px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: 0.78px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Browser mockup                                                     */
+  /* ------------------------------------------------------------------ */
+  .browser {
+    position: absolute;
+    left: 245px;
+    top: 43px;
+    width: 430px;
+    z-index: 2;
+    border-radius: 14px 0 0 14px;
+    border: 3px solid #1c1c1e;
+    border-right: 0;
+    background: #0b0b0c;
+    box-shadow:
+      0 26px 46px -14px rgba(0, 0, 0, 0.85),
+      0 0 0 1px rgba(255, 255, 255, 0.06),
+      0 0 70px rgba(252, 229, 84, 0.08);
+    overflow: hidden;
+  }
+
+  .browser-bar {
+    height: 20px;
+    display: flex;
+    align-items: center;
+    gap: 4.2px;
+    padding: 0 9px;
+    background: linear-gradient(180deg, #1d1d1f, #141416);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    position: relative;
+  }
+
+  .browser-bar i {
+    width: 4.6px;
+    height: 4.6px;
+    border-radius: 50%;
+    background: #ff5f57;
+    display: block;
+  }
+
+  .browser-bar i:nth-child(2) { background: #febc2e; }
+  .browser-bar i:nth-child(3) { background: #28c840; }
+
+  .browser-url {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 12px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: #0a0a0b;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex;
+    align-items: center;
+    font-size: 6px;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+    color: #A6A6A6;
+    white-space: nowrap;
+  }
+
+  .browser-shot {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    object-position: top left;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* iPhone mockup                                                      */
+  /* ------------------------------------------------------------------ */
+  .phone {
+    position: absolute;
+    left: 191px;
+    top: 96px;
+    width: 97px;
+    z-index: 4;
+    padding: 4.5px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #4d4b44 0%, #1a1a18 42%, #070707 100%);
+    box-shadow:
+      0 24px 36px -10px rgba(0, 0, 0, 0.8),
+      0 0 0 1px rgba(0, 0, 0, 0.95),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+      0 0 28px rgba(252, 229, 84, 0.16);
+  }
+
+  .phone::before {
+    content: "";
+    position: absolute;
+    left: -1.7px;
+    top: 29px;
+    width: 1.9px;
+    height: 12px;
+    border-radius: 2px;
+    background: #2a2a27;
+  }
+
+  .phone::after {
+    content: "";
+    position: absolute;
+    right: -1.7px;
+    top: 34px;
+    width: 1.9px;
+    height: 19px;
+    border-radius: 2px;
+    background: #2a2a27;
+  }
+
+  .phone-screen {
+    border-radius: 15px;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid #000;
+  }
+
+  .phone-screen img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Warm halo separating the phone from the dark browser */
+  .halo {
+    position: absolute;
+    left: 148px;
+    top: 118px;
+    width: 340px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(252, 229, 84, 0.17), rgba(252, 229, 84, 0) 68%);
+    filter: blur(6px);
+    z-index: 1;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="halo"></div>
+    <div class="ghost" aria-hidden="true">POOLPAL</div>
+
+    <div class="copy">
+      <div class="brand">
+        <img src="assets/logo.png" alt="PoolPal">
+        <div class="wordmark">PoolPal</div>
+      </div>
+
+      <h1>
+        Every way to move,<br>
+        <span>in one place.</span>
+      </h1>
+
+      <div class="eyebrow"><i></i>Customer &middot; Driver &middot; Merchant &middot; Admin &middot; Web</div>
+
+      <ul>
+        <li>
+          <span class="check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.4 6.2 5 8.7 9.6 3.5" stroke="#0A0A0A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          Ride now &amp; offer your fare
+        </li>
+        <li>
+          <span class="check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.4 6.2 5 8.7 9.6 3.5" stroke="#0A0A0A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          Carpool seats &amp; intercity coach
+        </li>
+        <li>
+          <span class="check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.4 6.2 5 8.7 9.6 3.5" stroke="#0A0A0A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          Parcel delivery &amp; live tracking
+        </li>
+        <li>
+          <span class="check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.4 6.2 5 8.7 9.6 3.5" stroke="#0A0A0A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          Wallet, trips &amp; safety centre
+        </li>
+      </ul>
+
+      <div class="stack" aria-hidden="true">
+        <span class="chip flutter">
+          <svg viewBox="0 0 24 24"><path fill="#4DB6FD" d="M13.7 2 3 12.7l3.1 3.1L19.8 2h-6.1Zm.2 8.4-5.2 5.2 5.2 5.2h6.1l-5.2-5.2 5.2-5.2h-6.1Z"/></svg>
+        </span>
+        <span class="chip laravel">
+          <svg viewBox="0 0 24 24"><path fill="#FF2D20" d="M3 3.5 7.4 1l4.5 2.5v4.9l5.7 3.2 3.4-1.9v3.8l-9.1 5.2-9-5.1V3.5Zm3 2.3v5l6 3.4 6-3.4V9.4l-5.7-3.2-2.3 1.3-2.3-1.3-1.7-1v.6Zm3.6 2.3v1.1l2.4 1.4 2.5-1.4V10l-2.5 1.4L9.6 10v.1Z"/></svg>
+        </span>
+        <span class="chip filament">
+          <svg viewBox="0 0 24 24" fill="none"><path fill="#F59E0B" d="M12 2.5 3 7.3l9 4.8 9-4.8-9-4.8Z"/><path fill="#FBBF24" d="M3 11.2l9 4.8 9-4.8v2.5l-9 4.8-9-4.8v-2.5Z"/><path fill="#F59E0B" d="M3 16.1l9 4.8 9-4.8v2.3l-9 4.8-9-4.8v-2.3Z" opacity=".85"/></svg>
+        </span>
+        <span class="chip vue">
+          <svg viewBox="0 0 24 24"><path fill="#41B883" d="M1.6 3h4.3l6.1 10.6L18.1 3h4.3L12 21 1.6 3Z"/><path fill="#35495E" d="M6.6 3h3.5L12 5.9 13.9 3h3.5L12 12.2 6.6 3Z"/></svg>
+        </span>
+        <span class="chip ios">iOS</span>
+        <span class="chip android">
+          <svg viewBox="0 0 24 24"><path fill="#3DDC84" d="M4.6 15.2a7.4 7.4 0 0 1 14.8 0H4.6Z"/><path d="M8.1 7.2 6.8 5.3M15.9 7.2l1.3-1.9" stroke="#3DDC84" stroke-width="1.8" stroke-linecap="round"/><circle cx="9.3" cy="12.2" r="1" fill="#fff"/><circle cx="14.7" cy="12.2" r="1" fill="#fff"/></svg>
+        </span>
+      </div>
+
+      <div class="meta">
+        <span>Documentation</span><i></i><span>Installer</span><i></i><span>Changelog</span>
+      </div>
+    </div>
+
+    <div class="tagline">
+      <span>Rides &middot; Carpool &middot; Parcels &middot; Coach</span>
+      <span>One backend &middot; <em>ready to launch</em></span>
+    </div>
+
+    <div class="sticker" aria-hidden="true">
+      <small>All-in-one</small>
+      <strong>3</strong>
+      <span>Apps</span>
+    </div>
+
+    <div class="browser">
+      <div class="browser-bar">
+        <i></i><i></i><i></i>
+        <div class="browser-url">poolpal.abbble.co.za</div>
+      </div>
+      <img class="browser-shot" src="assets/web-home.webp" alt="PoolPal web app home page in dark mode">
+    </div>
+
+    <div class="phone">
+      <div class="phone-screen">
+        <img src="assets/app-home.webp" alt="PoolPal customer app home screen with ride booking options">
+      </div>
+    </div>
+  </div>
+</body>
+</html>
