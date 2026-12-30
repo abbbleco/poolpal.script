@@ -408,66 +408,147 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* iPhone mockup                                                      */
+  /* iPhone 16 Pro mockup — ported from the design presentation frame   */
   /* ------------------------------------------------------------------ */
   .phone {
     position: absolute;
-    left: 191px;
-    top: 96px;
-    width: 97px;
+    left: 190px;
+    top: 82px;
+    width: 98px;
+    aspect-ratio: 402 / 874;
     z-index: 4;
-    padding: 4.5px;
-    border-radius: 20px;
-    background: linear-gradient(145deg, #4d4b44 0%, #1a1a18 42%, #070707 100%);
+    border-radius: 16.1% / 7.4%;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0) 8%, rgba(255, 255, 255, 0) 90%, rgba(255, 255, 255, 0.10) 100%),
+      linear-gradient(112deg,
+        #d8d9dc 0%,
+        #9b9da3 1.6%,
+        #575960 3.2%,
+        #2d2e33 6.5%,
+        #1b1c20 14%,
+        #111216 34%,
+        #0b0c0f 52%,
+        #121317 70%,
+        #24252a 86%,
+        #56585f 95.5%,
+        #a0a2a8 98.6%,
+        #dcdde0 100%);
     box-shadow:
-      0 24px 36px -10px rgba(0, 0, 0, 0.8),
       0 0 0 1px rgba(0, 0, 0, 0.95),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.16),
-      0 0 28px rgba(252, 229, 84, 0.16);
+      0 0 0 1.5px rgba(255, 255, 255, 0.09),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+      inset 0 0 0 2px rgba(0, 0, 0, 0.55),
+      0 2px 2px rgba(255, 255, 255, 0.10),
+      0 20px 34px rgba(0, 0, 0, 0.72),
+      0 6px 14px rgba(0, 0, 0, 0.55),
+      0 0 30px rgba(252, 229, 84, 0.16);
   }
 
+  /* black glass bezel between the titanium band and the display */
   .phone::before {
     content: "";
     position: absolute;
-    left: -1.7px;
-    top: 29px;
-    width: 1.9px;
-    height: 12px;
-    border-radius: 2px;
-    background: #2a2a27;
+    inset: 0.42% 0.9%;
+    z-index: 1;
+    border-radius: 15.2% / 6.98%;
+    background: #020203;
+    box-shadow:
+      inset 0 0 0 0.75px rgba(255, 255, 255, 0.09),
+      inset 0 0 0 2px rgba(0, 0, 0, 0.98),
+      inset 0 0 6px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
   }
 
-  .phone::after {
-    content: "";
+  /* display: uniform thin bezel all round */
+  .phone__screen {
     position: absolute;
-    right: -1.7px;
-    top: 34px;
-    width: 1.9px;
-    height: 19px;
-    border-radius: 2px;
-    background: #2a2a27;
-  }
-
-  .phone-screen {
-    border-radius: 15px;
+    inset: 1.47% 3.2%;
+    z-index: 2;
+    border-radius: 13.8% / 6.14%;
     overflow: hidden;
     background: #000;
-    border: 1px solid #000;
+    isolation: isolate;
+    box-shadow:
+      0 0 0 0.75px rgba(0, 0, 0, 0.95),
+      0 0 0 1px rgba(255, 255, 255, 0.045);
   }
 
-  .phone-screen img {
+  .phone__screen > img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* glass reflection */
+  .phone__screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    border-radius: inherit;
+    background:
+      linear-gradient(118deg,
+        rgba(255, 255, 255, 0.10) 0%,
+        rgba(255, 255, 255, 0.03) 12%,
+        rgba(255, 255, 255, 0) 25%,
+        rgba(255, 255, 255, 0) 78%,
+        rgba(255, 255, 255, 0.022) 100%);
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+
+  /* home indicator */
+  .phone__screen::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0.92%;
+    width: 35.8%;
+    height: 0.56%;
+    min-height: 1.4px;
+    max-height: 2.2px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  /* titanium side keys */
+  .phone-key {
+    position: absolute;
+    z-index: 0;
+    width: 1.4px;
+    border-radius: 1.5px;
+    background: linear-gradient(180deg, #d7d8db 0%, #8e9096 10%, #4b4d54 34%, #222327 66%, #56585f 92%, #a9abb0 100%);
+    box-shadow: 0 0 1.5px rgba(0, 0, 0, 0.75);
+  }
+
+  .phone-key--action { left: -0.7px; top: 15.6%; height: 3.0%; }
+  .phone-key--volup { left: -0.85px; top: 21.2%; height: 6.5%; }
+  .phone-key--voldown { left: -0.85px; top: 29.5%; height: 6.5%; }
+  .phone-key--power { right: -0.85px; top: 25.6%; height: 9.7%; }
+  .phone-key--camera {
+    right: -0.35px;
+    top: 59.4%;
+    width: 1.25px;
+    height: 4.3%;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #676c79 0%, #2b2f39 28%, #11141c 72%, #4a4f5c 100%);
+    box-shadow:
+      0 0 1.5px rgba(0, 0, 0, 0.85),
+      inset 0 0 0 0.5px rgba(190, 205, 235, 0.28);
   }
 
   /* Warm halo separating the phone from the dark browser */
   .halo {
     position: absolute;
-    left: 148px;
-    top: 118px;
-    width: 340px;
-    height: 260px;
+    left: 92px;
+    top: 72px;
+    width: 360px;
+    height: 270px;
     border-radius: 50%;
     background: radial-gradient(ellipse, rgba(252, 229, 84, 0.17), rgba(252, 229, 84, 0) 68%);
     filter: blur(6px);
@@ -557,8 +638,13 @@
     </div>
 
     <div class="phone">
-      <div class="phone-screen">
-        <img src="assets/app-home.webp" alt="PoolPal customer app home screen with ride booking options">
+      <span class="phone-key phone-key--action" aria-hidden="true"></span>
+      <span class="phone-key phone-key--volup" aria-hidden="true"></span>
+      <span class="phone-key phone-key--voldown" aria-hidden="true"></span>
+      <span class="phone-key phone-key--power" aria-hidden="true"></span>
+      <span class="phone-key phone-key--camera" aria-hidden="true"></span>
+      <div class="phone__screen">
+        <img src="assets/live-tracking.webp" alt="PoolPal live tracking screen with road-accurate route, next turn and stop controls">
       </div>
     </div>
   </div>
