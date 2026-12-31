@@ -12,9 +12,8 @@
 
   Proposed item title (separate field): PoolPal Laravel Script and Flutter App for Ride-hailing and Carpooling
   Proposed tags (separate field, lowercase): laravel script, php script, flutter app, ride hailing, carpooling, taxi booking, parcel delivery, courier delivery, wallet, booking
-  Demo/live-preview fields: add a reviewer-accessible demo URL and credentials
-  in the Envato listing fields before submitting. Do not reuse any real
-  credentials from a production install.
+  Live demo URLs and real demo account credentials are listed in the
+  "Live demo" section below; the demo admin account is view-only.
 -->
 <h2>PoolPal Laravel Script and Flutter App for Ride-hailing and Carpooling</h2>
 
@@ -117,8 +116,23 @@
 <h3>Third-party services and costs</h3>
 <p>PoolPal can connect to external services, and using those services may require separate accounts with those providers and may incur extra costs charged by the providers. These costs are not included in the purchase price. Depending on which features you enable, you may need accounts for one or more of the following: maps and place search (Geoapify, Mapbox, or Google Maps, with an OpenStreetMap fallback), routing, a payment gateway, SMS or WhatsApp messaging for phone codes, SMTP email, Firebase Cloud Messaging or OneSignal for push notifications, identity verification, masked voice calls, realtime updates (Reverb, Pusher, or Ably), or OpenRouter for AI features. Several features provide fallbacks, such as five-second polling when realtime is not configured, manual identity review when no verification vendor is configured, and email-and-password registration when no SMS provider is configured. See the provider table in the documentation for what is required and where to obtain each key.</p>
 
-<h3>Demo accounts for local seeding</h3>
-<p>For local and staging walkthroughs only, a demo seeder creates the following accounts: rider@poolpal.test, host@poolpal.test, driver@poolpal.test, and courier@poolpal.test. Set the <span>POOLPAL_DEMO_PASSWORD</span> environment variable before seeding; the local default password is <span>password</span>. The demo seeder is disabled in production.</p>
+<h3>Live demo</h3>
+<p>Explore PoolPal on the live demo server. The demo accounts below are real, active accounts on that server. Every demo account uses the password <span>PoolPalDemo2026!</span>. The demo admin account uses the view-only Demo Admin role: it can browse the admin panel, but creating, editing and deleting records and changing provider settings are disabled.</p>
+<ul>
+  <li>Website and customer web app: <span>https://poolpal.abbble.co.za/</span></li>
+  <li>Admin panel: <span>https://poolpal.abbble.co.za/admin</span></li>
+  <li>Merchant panel: <span>https://poolpal.abbble.co.za/merchant</span></li>
+  <li>Documentation: <span>https://poolpal.abbble.co.za/documentation/</span></li>
+  <li>Design presentation: <span>https://poolpal.abbble.co.za/presentation/</span></li>
+</ul>
+<ul>
+  <li>Customer account: <span>demo.rider@poolpal.abbble.co.za</span> — customer web app and customer app (booking, wallet, parcel delivery, safety centre)</li>
+  <li>Carpool host account: <span>demo.host@poolpal.abbble.co.za</span> — web app and driver app host mode (publish and manage pool seats; approved host)</li>
+  <li>Driver account: <span>demo.driver@poolpal.abbble.co.za</span> — driver app and driver web views (offers, trips, earnings; approved professional driver with an active vehicle)</li>
+  <li>Merchant account: <span>demo.merchant@poolpal.abbble.co.za</span> — merchant panel and merchant app (owner of the demo fleet organisation, PoolPal Demo Fleet)</li>
+  <li>Admin account (view-only): <span>demo.admin@poolpal.abbble.co.za</span> — admin panel at <span>/admin</span>, using the Demo Admin role</li>
+</ul>
+<p>For local and staging development, the package also includes a demo seeder with rider, host, driver and courier test accounts (<span>rider@poolpal.test</span>, <span>host@poolpal.test</span>, <span>driver@poolpal.test</span>, <span>courier@poolpal.test</span>). Set <span>POOLPAL_DEMO_PASSWORD</span> before seeding; the local default password is <span>password</span>, and the local demo seeder is disabled in production.</p>
 
 <h3>Documentation and support</h3>
 <p>Full documentation is included in <span>documentation/index.html</span> and covers server requirements, the installation wizard, provider and webhook setup, the admin and merchant panels, the web app, building the three Flutter apps, customization and branding, upgrades, troubleshooting, and an FAQ. Support covers installation help within the documented steps, configuration guidance, and bug fixes for included features. Support is included for 6 months with a Regular License and 12 months with an Extended License, and can be renewed as described in the documentation. Custom development, server administration, and third-party provider account issues are outside standard support.</p>
