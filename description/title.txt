@@ -1,1 +1,1 @@
-PoolPal Laravel Script and Flutter App for Ride-hailing and Carpooling
+PoolPal | Taxi & Carpooling Flutter App With Admin Panel
